@@ -9,8 +9,15 @@
           VerticalAlignment="Top" HorizontalAlignment="Center" ClipToBounds="True"
           Background="Black" BorderBrush="#405EE6C4" BorderThickness="1">
     <Grid>
-      <TextBlock x:Name="SmallTime" Foreground="White" FontSize="14" FontWeight="SemiBold"
-                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <DockPanel x:Name="Small" Margin="7,0,18,0">
+        <Border x:Name="MiniArt" DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="12" Margin="0,0,8,0" Visibility="Collapsed">
+          <TextBlock x:Name="Note" Text="&#x266A;" Foreground="#5EE6C4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock x:Name="SideTime" DockPanel.Dock="Right" Foreground="#AAAAAA" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+        <TextBlock x:Name="SmallTime" Foreground="White" FontSize="14" FontWeight="SemiBold" TextAlignment="Center"
+                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0,0,0"/>
+      </DockPanel>
+      <Ellipse x:Name="Dot" Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,7,0" Visibility="Collapsed"/>
       <Grid x:Name="Big" Opacity="0" IsHitTestVisible="False">
         <StackPanel x:Name="ClockView" VerticalAlignment="Center">
           <TextBlock x:Name="BigTime" Foreground="White" FontSize="40" FontWeight="Light" HorizontalAlignment="Center"/>

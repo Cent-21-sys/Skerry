@@ -77,7 +77,8 @@ public partial class IslandWindow
         PlayButton.Content = playing ? "\uE769" : "\uE768";
         MediaView.Visibility = _hasMedia ? Visibility.Visible : Visibility.Collapsed;
         ClockView.Visibility = _hasMedia ? Visibility.Collapsed : Visibility.Visible;
-        if (_expanded) SetExpanded(true);   // resize to fit
+        RefreshSmall();
+        SetExpanded(_expanded);   // resize to fit
     }
 
     private static async System.Threading.Tasks.Task<ImageSource> LoadArt(IRandomAccessStreamReference source)

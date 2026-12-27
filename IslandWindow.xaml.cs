@@ -39,6 +39,7 @@ public partial class IslandWindow : Window
         UpdateClock();
         _tick.Start();
         StartMedia();
+        StartAlerts();
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -58,8 +59,9 @@ public partial class IslandWindow : Window
     private void UpdateClock()
     {
         var now = DateTime.Now;
-        SmallTime.Text = BigTime.Text = now.ToString("t");
-        DateText.Text = now.ToString("dddd, MMMM d");
+        BigTime.Text = now.ToString("t");
+        DateText.Text = now.ToString("dddd, MMMM d") + BatteryText();
+        RefreshSmall();
     }
 
     private void UpdateVisibility()
@@ -103,7 +105,7 @@ public partial class IslandWindow : Window
     private void SetExpanded(bool open)
     {
         _expanded = open;
-        _w.Target = open ? 340 : 150;
+        _w.Target = open ? 340 : IdleWidth;
         _h.Target = open ? (_hasMedia ? 136 : 110) : 36;
         if (_animating) return;
         _animating = true;
@@ -123,7 +125,7 @@ public partial class IslandWindow : Window
         double p = Math.Clamp((_h.Value - 36) / 74, 0, 1);
         Big.Opacity = Math.Clamp(p * 2 - 1, 0, 1);
         Big.IsHitTestVisible = p > 0.9;   // no clicks on hidden buttons
-        SmallTime.Opacity = Math.Clamp(1 - p * 2, 0, 1);
+        Small.Opacity = Math.Clamp(1 - p * 2, 0, 1);
         if (_w.Settled && _h.Settled)   // stop drawing frames when idle
         {
             CompositionTarget.Rendering -= Animate;

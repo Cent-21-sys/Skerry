@@ -10,4 +10,7 @@
     <NoWarn>WFO0003</NoWarn>
     <CetCompat>false</CetCompat>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.0" />
+  </ItemGroup>
 </Project>
