@@ -1,0 +1,22 @@
+<Window x:Class="Skerry.IslandWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Skerry" Width="420" Height="170"
+    WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+    ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
+    Topmost="True" FontFamily="Segoe UI Variable Display, Segoe UI">
+  <Border x:Name="Pill" Width="150" Height="36" CornerRadius="18" Margin="0,8,0,0"
+          VerticalAlignment="Top" HorizontalAlignment="Center" ClipToBounds="True"
+          Background="Black" BorderBrush="#405EE6C4" BorderThickness="1">
+    <Grid>
+      <TextBlock x:Name="SmallTime" Foreground="White" FontSize="14" FontWeight="SemiBold"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <StackPanel x:Name="Big" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock x:Name="BigTime" Foreground="White" FontSize="40" FontWeight="Light"
+                   HorizontalAlignment="Center"/>
+        <TextBlock x:Name="DateText" Foreground="#5EE6C4" FontSize="14"
+                   HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>
