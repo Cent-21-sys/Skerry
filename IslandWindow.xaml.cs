@@ -38,6 +38,7 @@ public partial class IslandWindow : Window
         SystemEvents.DisplaySettingsChanged += (_, _) => Dispatcher.BeginInvoke(Place);
         UpdateClock();
         _tick.Start();
+        StartMedia();
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -103,7 +104,7 @@ public partial class IslandWindow : Window
     {
         _expanded = open;
         _w.Target = open ? 340 : 150;
-        _h.Target = open ? 110 : 36;
+        _h.Target = open ? (_hasMedia ? 136 : 110) : 36;
         if (_animating) return;
         _animating = true;
         _frame.Restart();
@@ -121,6 +122,7 @@ public partial class IslandWindow : Window
         Pill.CornerRadius = new CornerRadius(Math.Min(Pill.Height / 2, 32));
         double p = Math.Clamp((_h.Value - 36) / 74, 0, 1);
         Big.Opacity = Math.Clamp(p * 2 - 1, 0, 1);
+        Big.IsHitTestVisible = p > 0.9;   // no clicks on hidden buttons
         SmallTime.Opacity = Math.Clamp(1 - p * 2, 0, 1);
         if (_w.Settled && _h.Settled)   // stop drawing frames when idle
         {

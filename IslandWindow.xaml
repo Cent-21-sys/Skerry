@@ -11,12 +11,52 @@
     <Grid>
       <TextBlock x:Name="SmallTime" Foreground="White" FontSize="14" FontWeight="SemiBold"
                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
-      <StackPanel x:Name="Big" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock x:Name="BigTime" Foreground="White" FontSize="40" FontWeight="Light"
-                   HorizontalAlignment="Center"/>
-        <TextBlock x:Name="DateText" Foreground="#5EE6C4" FontSize="14"
-                   HorizontalAlignment="Center"/>
-      </StackPanel>
+      <Grid x:Name="Big" Opacity="0" IsHitTestVisible="False">
+        <StackPanel x:Name="ClockView" VerticalAlignment="Center">
+          <TextBlock x:Name="BigTime" Foreground="White" FontSize="40" FontWeight="Light" HorizontalAlignment="Center"/>
+          <TextBlock x:Name="DateText" Foreground="#5EE6C4" FontSize="14" HorizontalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel x:Name="MediaView" Visibility="Collapsed" VerticalAlignment="Center" Margin="18,0">
+          <DockPanel>
+            <Border Width="56" Height="56" CornerRadius="12" Background="#222" Margin="0,0,12,0">
+              <Border x:Name="Art" CornerRadius="12"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="Song" Foreground="White" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="Artist" Foreground="#5EE6C4" FontSize="13" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </DockPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <StackPanel.Resources>
+              <Style TargetType="Button">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Width" Value="52"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontSize" Value="17"/>
+                <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="Back" Background="Transparent" CornerRadius="16">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="Back" Property="Background" Value="#333333"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </StackPanel.Resources>
+            <Button Content="&#xE892;" Click="Previous_Click"/>
+            <Button x:Name="PlayButton" Content="&#xE768;" Click="Play_Click"/>
+            <Button Content="&#xE893;" Click="Next_Click"/>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
     </Grid>
   </Border>
 </Window>
