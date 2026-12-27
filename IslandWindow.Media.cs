@@ -20,6 +20,7 @@ public partial class IslandWindow
 
     private async void StartMedia()
     {
+        IsVisibleChanged += (_, _) => UpdateMotion();
         try
         {
             _media = await SessionManager.RequestAsync();
@@ -78,6 +79,8 @@ public partial class IslandWindow
         MediaView.Visibility = _hasMedia ? Visibility.Visible : Visibility.Collapsed;
         ClockView.Visibility = _hasMedia ? Visibility.Collapsed : Visibility.Visible;
         RefreshSmall();
+        _playing = playing;
+        UpdateMotion();
         SetExpanded(_expanded);   // resize to fit
     }
 
